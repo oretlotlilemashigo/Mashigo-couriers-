@@ -1,0 +1,276 @@
+<!--
+  Single-file Mashigo Couriers website (multi-section single-page app).
+  Save as index.html (UTF-8). Put images in ./images/ as listed in the instructions.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mashigo Couriers</title>
+
+  <style>
+    /* Base / Reset */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;font-family: "Poppins", Arial, sans-serif; color:#fff;background:#071226}
+    a { color:inherit; text-decoration:none }
+    .container{max-width:1100px;margin:0 auto;padding:18px}
+
+    /* Header / Nav */
+    header{position:sticky;top:0;z-index:90;background:rgba(0,0,0,0.45);backdrop-filter:blur(4px)}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 18px}
+    .brand{font-weight:700;font-size:18px}
+    nav a{margin:0 10px;color:#fff;font-weight:600;padding:6px 8px;border-radius:6px}
+    nav a:hover{opacity:0.95}
+    .nav-active{outline:2px solid rgba(255,255,255,0.08)}
+
+    /* Section base */
+    section.page{display:none;min-height:calc(100vh - 72px);padding-top:32px;padding-bottom:40px}
+    section.page.active{display:block}
+    .card{background:rgba(255,255,255,0.04);padding:18px;border-radius:12px;margin:18px 0}
+    h1,h2,h3{color:#fff;margin-bottom:8px}
+    p{color:rgba(255,255,255,0.92);line-height:1.5}
+
+    /* Hero (Home) - Blue theme */
+    #home{background:#0b6fbf}
+    .home-hero{min-height:520px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+    .home-hero::before{
+      content:'';position:absolute;inset:0;background:url('images/truck_bg.png') center/cover no-repeat;filter:brightness(0.45);transform:scale(1.02);
+    }
+    .home-hero .hero-inner{position:relative;z-index:3;text-align:center;padding:36px;background:linear-gradient(0deg, rgba(0,0,0,0.35), rgba(0,0,0,0.15));border-radius:12px}
+    .home-hero h1{font-size:44px;margin-bottom:6px}
+    .subtitle{color:#9fe0ff;font-weight:700;letter-spacing:1px}
+
+    /* Findings - Green theme */
+    #findings{background:linear-gradient(180deg,#0a3f22,#062816)}
+    .chart-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+    .chart-row img{width:100%;border-radius:8px;display:block}
+    .chart-row figure{flex:1 1 300px;text-align:center}
+
+    /* Advert - Orange / Black theme */
+    #advert{background:linear-gradient(180deg,#1a1208,#3b2b1a)}
+    .advert-hero img{width:100%;border-radius:10px;display:block}
+    .btn{display:inline-block;background:#ff7a00;color:#0b0b0b;padding:10px 14px;border-radius:8px;font-weight:700;margin-top:8px}
+
+    /* Contact - Purple theme */
+    #contact{background:linear-gradient(180deg,#3b1a6b,#1d0b36)}
+    .contact-card input,.contact-card textarea{width:100%;padding:10px;border-radius:8px;border:0;margin-top:8px}
+    .contact-card button{background:#c48cff;color:#1b0520;border:0;padding:10px 12px;border-radius:8px;font-weight:700;margin-top:8px}
+
+    /* Common visuals */
+    .wide-img{width:100%;border-radius:10px;margin-top:12px}
+    .focus-list{margin-top:8px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+    ul{margin-left:18px}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .feature{background:rgba(255,255,255,0.03);padding:10px;border-radius:8px}
+    .image-gallery{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .image-gallery img{width:32%;border-radius:8px}
+
+    /* Footer */
+    footer{padding:12px 0;text-align:center;background:rgba(0,0,0,0.22);margin-top:18px}
+
+    /* Responsive */
+    @media(max-width:900px){
+      .home-hero{min-height:380px}
+      .home-hero h1{font-size:28px}
+      .focus-list{grid-template-columns:1fr}
+      .image-gallery img{width:100%}
+      .grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner container">
+      <div class="brand">Mashigo Couriers</div>
+      <nav id="mainNav">
+        <a href="#" data-target="home" class="navlink nav-active">Home</a>
+        <a href="#" data-target="findings" class="navlink">Findings</a>
+        <a href="#" data-target="advert" class="navlink">Advert</a>
+        <a href="#" data-target="contact" class="navlink">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Home (Blue theme) -->
+  <section id="home" class="page active">
+    <div class="home-hero">
+      <div class="hero-inner container">
+        <h1>Mashigo Couriers</h1>
+        <div class="subtitle">Fast • Reliable • Nationwide</div>
+        <p class="lead" style="max-width:820px;margin:12px auto;">Delivering excellence with every package — secure payments, real-time tracking and friendly service. Book deliveries or check findings from our research into online sales and delivery technology.</p>
+        <p><a class="btn" href="#advert" onclick="navigateTo('advert')">Book a Delivery</a> <a class="btn" href="#findings" style="background:#0b6fbf;color:#fff;margin-left:10px" onclick="navigateTo('findings')">See Findings</a></p>
+      </div>
+    </div>
+
+    <main class="container">
+      <section class="card">
+        <h2>About Mashigo Couriers</h2>
+        <p>Mashigo Couriers is a South African delivery company focused on speed, security and customer satisfaction. We combine modern logistics technology with local knowledge to provide trustworthy parcel delivery across towns and rural areas.</p>
+        <img src="images/truck_on_road.jpg" alt="Cargo truck driving on a highway" class="wide-img">
+      </section>
+
+      <section class="card">
+        <h2>Focus Question</h2>
+        <p><em>How can technology improve the efficiency and customer experience of online sales and deliveries?</em></p>
+        <div class="focus-list">
+          <div><strong>Real-time tracking</strong><br>Customers receive live ETAs and notifications.</div>
+          <div><strong>Route optimisation</strong><br>Shorter routes reduce delivery time and fuel cost.</div>
+          <div><strong>Secure payments</strong><br>Multiple secure payment options increase trust.</div>
+          <div><strong>Feedback loops</strong><br>Customer reviews support continuous improvement.</div>
+          <div><strong>AI scheduling</strong><br>Predictive scheduling improves on-time rates.</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>What We Offer</h2>
+        <div class="grid">
+          <div class="feature"><h4>Same-day Delivery</h4><p>Fast service in major city centres.</p></div>
+          <div class="feature"><h4>Nationwide Network</h4><p>Next-day and scheduled delivery across the country.</p></div>
+          <div class="feature"><h4>Live Tracking</h4><p>Real-time parcel location and ETAs.</p></div>
+          <div class="feature"><h4>Business Accounts</h4><p>Volume discounts and ecommerce integration.</p></div>
+        </div>
+      </section>
+    </main>
+  </section>
+
+  <!-- Findings (Green theme) -->
+  <section id="findings" class="page">
+    <div class="container">
+      <h1>Findings — Technology & Delivery Efficiency</h1>
+
+      <section class="card">
+        <h2>Summary</h2>
+        <p>Our survey and data analysis show that technology increases customer trust and delivery efficiency. Key improvements include better tracking, secure payments, route optimisation and feedback loops. Implementing these properly increases on-time delivery rates and improves customer satisfaction.</p>
+        <img src="images/parcel_loading.jpg" alt="Couriers loading parcels" class="wide-img">
+      </section>
+
+      <section class="card">
+        <h2>Graphs & Visuals</h2>
+        <p>Below are sample charts. Replace these with your exported Excel charts if you have them.</p>
+        <div class="chart-row">
+          <figure>
+            <img src="images/sales_chart.png" alt="Sales chart">
+            <figcaption>Sales and delivery performance.</figcaption>
+          </figure>
+          <figure>
+            <img src="images/satisfaction_chart.png" alt="Satisfaction chart">
+            <figcaption>Customer satisfaction vs delivery speed.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Database Query Examples</h2>
+        <p><strong>Query 1 (Delivered & Card):</strong> <code>Status = "Delivered" AND [Payment Method] = "Credit Card"</code></p>
+        <p><strong>Query 2 (In Transit & Quantity ≥ 2):</strong> <code>Status = "In Transit" AND Quantity &gt;= 2</code></p>
+      </section>
+    </div>
+  </section>
+
+  <!-- Advert (Orange / Black theme) -->
+  <section id="advert" class="page">
+    <div class="container">
+      <h1 style="color:#ffb380">Mashigo Couriers — Delivering Trust</h1>
+      <section class="card hero-ad" style="background:linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0.15))">
+        <img src="images/delivery_banner.jpg" alt="Delivery banner" class="wide-img">
+        <div style="margin-top:12px">
+          <h2 style="color:#ffb380">Fast • Secure • Reliable</h2>
+          <p style="color:#fff">Same-day city delivery, next-day nationwide shipping and real-time tracking for every parcel.</p>
+          <a class="btn" href="#contact" onclick="navigateTo('contact')">Get a Quote</a>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 style="color:#ffb380">Why Choose Mashigo?</h2>
+        <ul style="color:#fff;margin-top:8px">
+          <li>Fast local and nationwide delivery.</li>
+          <li>Live package tracking & SMS updates.</li>
+          <li>Professional drivers and secure handling.</li>
+          <li>Affordable and transparent pricing.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2 style="color:#ffb380">Gallery</h2>
+        <div class="image-gallery">
+          <img src="images/truck_on_road.jpg" alt="Truck on road">
+          <img src="images/delivery_team.jpg" alt="Delivery team">
+          <img src="images/parcel_loading.jpg" alt="Loading packages">
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- Contact (Purple theme) -->
+  <section id="contact" class="page">
+    <div class="container">
+      <h1>Contact Mashigo Couriers</h1>
+
+      <section class="card contact-card" style="background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01))">
+        <h2>Get in touch</h2>
+        <p><strong>Phone:</strong> 079 451 3425</p>
+        <p><strong>Email:</strong> <a href="mailto:Mashigocourier@gmail.com">Mashigocourier@gmail.com</a></p>
+
+        <h3>Send a message</h3>
+        <form onsubmit="alert('Demo form — for PAT submission keep screenshot or connect to a server later.');return false;">
+          <label>Name<br><input type="text" required></label><br>
+          <label>Email<br><input type="email" required></label><br>
+          <label>Message<br><textarea rows="5" required></textarea></label><br>
+          <button type="submit" class="contact-btn">Send Message</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Coverage</h2>
+        <p>We operate nationwide across South Africa with same-day city deliveries and next-day national options. Call 079 451 3425 for local availability.</p>
+        <div class="map-placeholder card" style="background:rgba(255,255,255,0.02);padding:20px;border-radius:10px;color:rgba(255,255,255,0.85)">Map placeholder — replace with embedded Google Maps if desired</div>
+      </section>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="padding:12px;text-align:center;color:rgba(255,255,255,0.85)">
+      <div>© 2025 Mashigo Couriers — Phone: 0794513425 — Email: Mashigocourier@gmail.com</div>
+    </div>
+  </footer>
+
+  <script>
+    // Simple navigation between sections (single-file multipage)
+    function navigateTo(sectionId){
+      // hide all pages
+      document.querySelectorAll('section.page').forEach(s => s.classList.remove('active'));
+      // show target
+      const target = document.getElementById(sectionId);
+      if(target) target.classList.add('active');
+
+      // update nav active style
+      document.querySelectorAll('#mainNav .navlink').forEach(a => {
+        a.classList.remove('nav-active');
+      });
+      const link = document.querySelector('#mainNav a[data-target="'+sectionId+'"]');
+      if(link) link.classList.add('nav-active');
+
+      // scroll to top of visible section
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    // hook nav links
+    document.querySelectorAll('#mainNav a.navlink').forEach(a => {
+      a.addEventListener('click', function(e){
+        e.preventDefault();
+        const target = this.getAttribute('data-target');
+        navigateTo(target);
+      });
+    });
+
+    // allow hash links (open specific section if URL includes #findings etc.)
+    (function(){
+      const hash = window.location.hash.replace('#','');
+      if(hash){
+        setTimeout(()=>navigateTo(hash), 100);
+      }
+    })();
+  </script>
+</body>
+</html>
